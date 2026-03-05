@@ -1,0 +1,15 @@
+# Backend dependencies
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg2-binary
+pydantic
+python-dotenv
+
+# Frontend dependencies
+streamlit
+requests
+
+# Testing
+pytest
+httpx
