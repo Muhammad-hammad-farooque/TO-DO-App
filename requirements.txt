@@ -6,6 +6,11 @@ psycopg2-binary
 pydantic
 python-dotenv
 
+# Machine Learning
+pandas
+scikit-learn
+joblib
+
 # Frontend dependencies
 streamlit
 requests
