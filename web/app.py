@@ -43,20 +43,26 @@ tasks = fetch_tasks()
 if tasks:
     df = pd.DataFrame(tasks)
     # Reorder columns for better display
-    cols = ['id', 'title', 'is_completed', 'created_at']
-    st.dataframe(df[cols], use_container_width=True)
+    cols = ['id', 'title', 'category', 'estimated_minutes', 'is_completed', 'created_at']
+    # Filter to only existing columns in the dataframe
+    display_cols = [c for c in cols if c in df.columns]
+    st.dataframe(df[display_cols], use_container_width=True)
 
     # Individual Task Management
     st.subheader("Manage Tasks")
     for task in tasks:
-        col1, col2, col3 = st.columns([3, 1, 1])
+        col1, col2, col3, col4 = st.columns([3, 1, 1, 1])
         with col1:
-            st.write(f"**{task['title']}**")
+            cat_tag = f"[{task.get('category', 'N/A')}]"
+            time_tag = f"({task.get('estimated_minutes', 0)} min)"
+            st.write(f"**{task['title']}** {cat_tag} {time_tag}")
         with col2:
-            if st.button("Complete" if not task['is_completed'] else "Incomplete", key=f"comp_{task['id']}"):
+            st.write("Completed" if task['is_completed'] else "Pending")
+        with col3:
+            if st.button("Toggle Status", key=f"comp_{task['id']}"):
                 requests.patch(f"{API_URL}/tasks/{task['id']}", json={"is_completed": not task['is_completed']})
                 st.rerun()
-        with col3:
+        with col4:
             if st.button("Delete", key=f"del_{task['id']}"):
                 requests.delete(f"{API_URL}/tasks/{task['id']}")
                 st.rerun()

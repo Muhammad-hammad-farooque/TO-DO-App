@@ -3,19 +3,16 @@ __pycache__/
 *.py[cod]
 *$py.class
 .venv/
-env/
-venv/
-ENV/
-
-# Database
 .env
+.env.example
+
+# ML
+models/*.joblib
+data/*.csv
 
 # IDEs
 .vscode/
 .idea/
 
-# Streamlit
-.streamlit/
-
-# Docker
-.docker/
+# Database
+*.db

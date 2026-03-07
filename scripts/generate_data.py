@@ -35,7 +35,20 @@ def generate_synthetic_data(num_samples=1000):
         suffixes = ["", " today", " by EOD", " tomorrow", " soon", "!"]
         title = base_title + random.choice(suffixes)
         
-        data.append({"title": title, "category": category})
+        # Phase 4: Predict time estimation (Minutes)
+        # Simple logic: Work tasks take longer, Shopping/Personal shorter
+        if category == "Work":
+            estimated_minutes = random.randint(30, 240)
+        elif category == "Urgent":
+            estimated_minutes = random.randint(15, 60)
+        else:
+            estimated_minutes = random.randint(5, 45)
+
+        data.append({
+            "title": title, 
+            "category": category,
+            "estimated_minutes": estimated_minutes
+        })
     
     df = pd.DataFrame(data)
     os.makedirs("data", exist_ok=True)

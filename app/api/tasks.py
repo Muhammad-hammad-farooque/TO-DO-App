@@ -4,11 +4,20 @@ from typing import List
 from app.db.base import get_db
 from app.schemas.task import Task, TaskCreate, TaskUpdate
 from app.crud import task as crud_task
+from app.ml.service import ml_service
 
 router = APIRouter(prefix="/tasks", tags=["tasks"])
 
 @router.post("/", response_model=Task)
 def create_task(task: TaskCreate, db: Session = Depends(get_db)):
+    # Auto-categorize if no category is provided
+    if not task.category:
+        task.category = ml_service.predict_category(task.title)
+    
+    # Auto-estimate time if not provided
+    if not task.estimated_minutes:
+        task.estimated_minutes = ml_service.predict_time(task.title)
+        
     return crud_task.create_task(db=db, task=task)
 
 @router.get("/", response_model=List[Task])
